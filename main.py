@@ -9,7 +9,13 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "empire_boost.db")
 
 app = Flask(__name__, static_folder=BASE_DIR, static_url_path="")
+@app.route("/manifest.json")
+def serve_manifest():
+    return send_from_directory(BASE_DIR, "manifest.json", mimetype="application/manifest+json")
 
+@app.route("/icon-192.png")
+def serve_icon_192():
+    return send_from_directory(BASE_DIR, "icon-192.png", mimetype="image/png")
 
 def get_db():
     conn = sqlite3.connect(DB_PATH)
